@@ -149,3 +149,6 @@ digest.txt
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Usuário dos testes E2E
+e2e/.env

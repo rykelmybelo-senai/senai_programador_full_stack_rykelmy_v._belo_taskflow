@@ -130,7 +130,9 @@ test("Salvar envia os dados e fecha o modal", async () => {
 test("a API recusa: mostra os erros e não fecha", async () => {
   const user = userEvent.setup();
   const erro400 = {
-    response: { data: { erro: { detalhes: ["Informe a descrição da tarefa."] } } },
+    response: {
+      data: { erro: { detalhes: ["Informe a descrição da tarefa."] } },
+    },
   };
   const onSalvar = vi.fn().mockRejectedValue(erro400);
   const onFechar = vi.fn();
@@ -139,6 +141,8 @@ test("a API recusa: mostra os erros e não fecha", async () => {
 
   await user.click(screen.getByRole("button", { name: "Salvar" }));
 
-  expect(await screen.findByText("Informe a descrição da tarefa.")).toBeInTheDocument();
+  expect(
+    await screen.findByText("Informe a descrição da tarefa."),
+  ).toBeInTheDocument();
   expect(onFechar).not.toHaveBeenCalled();
 });

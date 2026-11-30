@@ -120,7 +120,7 @@ export default function MiniKanban() {
 
       <main className="container">
         {carregando && (
-          <section className="dots-container">
+          <section className="dots-container" data-testid="loading-dots">
             <div className="dot"></div>
             <div className="dot"></div>
             <div className="dot"></div>
@@ -128,9 +128,9 @@ export default function MiniKanban() {
             <div className="dot"></div>
           </section>
         )}
-        {/* {erro && (
+        {erro && (
           <p style={{ textAlign: "center", color: "#EF4444" }}>{erro}</p>
-        )} */}
+        )}
         {!carregando && (
           <>
             <div className="kanban-coluna">
@@ -144,6 +144,7 @@ export default function MiniKanban() {
                 </span>
                 <button
                   className="kanban-btn-add"
+                  title="Nova tarefa em A Fazer"
                   onClick={() => abrirModalCriar("afazer")}
                 >
                   +
@@ -171,6 +172,7 @@ export default function MiniKanban() {
                 </span>
                 <button
                   className="kanban-btn-add"
+                  title="Nova tarefa em Andamento"
                   onClick={() => abrirModalCriar("andamento")}
                 >
                   +
@@ -198,6 +200,7 @@ export default function MiniKanban() {
                 </span>
                 <button
                   className="kanban-btn-add"
+                  title="Nova tarefa em Concluído"
                   onClick={() => abrirModalCriar("concluido")}
                 >
                   +
