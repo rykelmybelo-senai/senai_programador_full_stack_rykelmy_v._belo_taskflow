@@ -18,6 +18,6 @@ export default defineConfig({
 
     reuseExistingServer: false,
 
-    env: { VITE_BASE_URL_API: "http://localhost:3000" },
+    env: { VITE_BASE_URL_API: "http://localhost:3001" },
   },
 });
