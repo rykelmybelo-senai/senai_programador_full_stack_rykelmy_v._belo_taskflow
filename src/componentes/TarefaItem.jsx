@@ -15,7 +15,8 @@ function TarefaItem({
   // ── Classes CSS — sem alteração ──────────────────────────────────────────
   const classeItem = styles.tarefa + " " + styles[prioridade];
   const classeUser = styles["badge-user"] + " " + styles["badge-" + usuario];
-  const classeProjeto = styles["badge-projeto"] + " " + styles["badge-" + projeto];
+  const classeProjeto =
+    styles["badge-projeto"] + " " + styles["badge-" + projeto];
   const classePrioridade =
     styles["badge-prioridade"] + " " + styles["badge-" + prioridade];
 
@@ -53,7 +54,12 @@ function TarefaItem({
         )}
 
         {/* Botão X — deletar — presente nos dois modos */}
-        <button className={styles.btnDeletar} onClick={onDeletar}>
+        <button
+          className={styles.btnDeletar}
+          onClick={onDeletar}
+          title="Excluir tarefa"
+          aria-label="Excluir tarefa"
+        >
           🗑️
         </button>
 
